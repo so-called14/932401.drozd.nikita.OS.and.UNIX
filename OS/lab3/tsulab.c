@@ -3,7 +3,6 @@
 #include <linux/printk.h>
 #include <linux/timekeeping.h>
 #include <linux/uaccess.h>
-#include <linux/version.h>
 #include <linux/proc_fs.h>
 #include <linux/init.h>
 
@@ -30,15 +29,9 @@ static ssize_t procfile_read(struct file *file, char __user *buffer, size_t buff
 	return length;
 }
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
 static const struct proc_ops proc_file_ops = {
 	.proc_read = procfile_read,
 };
-#else
-static const struct file_operations proc_file_ops = {
-	.read = procfile_read,
-};
-#endif
 
 static struct proc_dir_entry *proc_file;
 static int __init tsulab_init(void)
