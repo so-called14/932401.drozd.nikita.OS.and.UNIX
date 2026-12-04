@@ -52,8 +52,8 @@ string sha1(const filesystem::path& p, error_code& err) {
     const char* hex = "0123456789abcdef";
     string out;
     for (unsigned int i = 0; i < length; ++i) {
-        out.push_back(hex[bytes[i] >> 4]); // старшие 4 бита, первый символ
-        out.push_back(hex[bytes[i] & 0xF]); // младшие 4 бита, второй символ
+        out.push_back(hex[bytes[i] >> 4]);
+        out.push_back(hex[bytes[i] & 0xF]);
     }
     return out;
 }
