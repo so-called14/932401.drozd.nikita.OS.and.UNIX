@@ -61,7 +61,7 @@ string sha1(const filesystem::path& p, error_code& err) {
 bool hardlink(const filesystem::path& src, const filesystem::path& dst, error_code& err) {
     err.clear();
 
-    string tmp = dst.string() + ".tmp" + to_string(::getpid());
+    string tmp = dst.string() + ".tmp";
     ::unlink(tmp.c_str());
 
     if (::link(src.c_str(), tmp.c_str()) != 0) {
