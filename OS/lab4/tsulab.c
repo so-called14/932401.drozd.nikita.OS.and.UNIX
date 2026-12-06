@@ -49,7 +49,7 @@ static int __init tsulab_init(void)
 	int code = 0;
 	for (i = 0; i < number_of_works; ++i) {
 		unsigned int stages;
-		stages = 4 + get_random_u32_below(4);
+		stages = 4 + get_random_u32_between(4, 7 + 1);
 
 		struct lab_work *item;
 		item = kmalloc(sizeof(*item), GFP_KERNEL);
@@ -68,15 +68,18 @@ static int __init tsulab_init(void)
 	}
 
 	if (code) {
-		flush_workqueue(queue);
+		unsigned int j;
+		for (j = number_of_works; j-- > 0; )
+			if (works[j])
+				cancel_work_sync(&works[j]->work);
+
 		destroy_workqueue(queue);
 
-		unsigned int j;
 		for (j = 0; j < i; ++j) {
 			kfree(works[j]);
 		}
 
-		pr_err("init failed, cleaned up\n");
+		pr_err("init failed, cleanup\n");
 		return code;
 	}
 
@@ -88,13 +91,19 @@ static void __exit tsulab_exit(void)
 {
 	pr_info("exit\n");
 
-	flush_workqueue(queue);
+	unsigned int j;
+	for (j = number_of_works; j-- > 0; )
+		if (works[j])
+			cancel_work_sync(&works[j]->work);
+
 	destroy_workqueue(queue);
 
-	unsigned int j;
 	for (j = 0; j < number_of_works; ++j) {
 		if (works[j]->completed == works[j]->stages)
 			pr_info("work %u completed (%u/%u)\n", works[j]->id, works[j]->completed, works[j]->stages);
+		
+		else
+			pr_info("work %u cancelled (%u/%u)\n", works[j]->id, works[j]->completed, works[j]->stages);
 
 		kfree(works[j]);
 	}
