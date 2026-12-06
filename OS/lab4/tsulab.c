@@ -22,10 +22,10 @@ static struct lab_work *works[number_of_works];
 static void lab_work_handler(struct work_struct *work)
 {
 	struct lab_work *item;
+	unsigned int stage;
 	item = container_of(work, struct lab_work, work);
 	pr_info("work %u started\n", item->id);
 
-	unsigned int stage;
 	for (stage = 0; stage < item->stages; ++stage) {
 		pr_info("work %u: stage %u/%u\n", item->id, stage + 1, item->stages);
 		msleep(1000);
