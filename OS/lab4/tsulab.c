@@ -49,7 +49,7 @@ static int __init tsulab_init(void)
 	int code = 0;
 	for (i = 0; i < number_of_works; ++i) {
 		unsigned int stages;
-		stages = 4 + get_random_u32_between(4, 7 + 1);
+		stages = get_random_u32_between(4, 7 + 1);
 
 		struct lab_work *item;
 		item = kmalloc(sizeof(*item), GFP_KERNEL);
