@@ -39,7 +39,7 @@ static int __init tsulab_init(void)
 {
 	pr_info("init\n");
 
-	queue = alloc_workqueue("queue", WQ_UNBOUND, 2);
+	queue = alloc_workqueue("tsulab_queue", WQ_UNBOUND, 2);
 	if (!queue) {
 		pr_err("failed to create queue\n");
 		return -ENOMEM;
