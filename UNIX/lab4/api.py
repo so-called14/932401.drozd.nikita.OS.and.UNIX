@@ -9,7 +9,6 @@ from fastapi.responses import FileResponse
 from common import get_redis, get_channel, QUEUE, UPLOAD_DIR, RESULT_DIR
 
 app = FastAPI()
-# один клиент Redis на процесс
 red = get_redis()
 
 class JobStatus(BaseModel):
