@@ -18,7 +18,7 @@ curl -s -F "file=@cut.mp3" -F "operation=metadata" localhost:8000/jobs
 job_id  
 curl -s localhost:8000/jobs/<job_id>
 ## Конвертация
-curl -s -F "file=@med.wav" -F "operation=convert" -F "format=mp3" -F "bitrate=192k" localhost:8000/jobs  
+curl -s -F "file=@short.wav" -F "operation=convert" -F "format=mp3" -F "bitrate=192k" localhost:8000/jobs  
 job_id  
 curl -s localhost:8000/jobs/<job_id>  
 Скачать файл и посмотреть битрейт с помошью metadata  
