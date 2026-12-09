@@ -1,0 +1,63 @@
+services: # контейнеры системы
+  # управляющий контейнер (первый тип) - приём запросов, публикация заданий, выдача статусов/файлов
+  api:
+    build: . # собрать образ из Dockerfile в текущей директории
+    command: uvicorn api:app --host 0.0.0.0 --port 8000 # ENTRYPOINT python -m
+    ports: ["8000:8000"]
+    environment:
+      RABBIT_HOST: rabbitmq
+      REDIS_HOST: redis
+    volumes: ["audio_data:/data"] # монтирует audio_data в /data контейнера
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  # реплицируемый контейнер (второй тип) - обработка из очереди, тот же образ, другая роль, масштабируется
+  worker:
+    build: . # тот же образ, другая роль
+    command: worker # ENTRYPOINT python -m
+    environment:
+      RABBIT_HOST: rabbitmq
+      REDIS_HOST: redis
+    volumes: ["audio_data:/data"] # монтирует audio_data в /data контейнера
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  # брокер
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  # хранилище статусов
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+# общее хранилище файлов
+volumes:
+  audio_data:
+
+# Клиент шлёт файл в api. API сохраняет в /data/uploads, публикует задание в rabbitmq, пишет pending в redis, возвращает job_id.
+# Любая свободная реплика worker забирает задание из rabbitmq, читает файл из /data/uploads, обрабатывает через ffmpeg, кладёт результат в /data/results, пишет done в redis, делает ack.
+# Клиент опрашивает GET /jobs/{id} → API читает из redis → отдаёт статус и путь к результату.
+# GET /files/{job_id}/{name} → API читает файл из /data/results и отдаёт клиенту.
