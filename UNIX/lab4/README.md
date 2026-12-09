@@ -13,7 +13,7 @@ curl -s -F "file=@long.mp3" -F "operation=cut" -F "start=10" -F "end=40" localho
 curl -s localhost:8000/jobs/<job_id>
 ## Метаданные
 Скачать файл  
-curl -o cut.mp3 localhost:8000/files/<job_id/cut_10-40.mp3  
+curl -o cut.mp3 localhost:8000/files/<job_id>/cut_10-40.mp3  
 curl -s -F "file=@cut.mp3" -F "operation=metadata" localhost:8000/jobs  
 job_id  
 curl -s localhost:8000/jobs/<job_id>
