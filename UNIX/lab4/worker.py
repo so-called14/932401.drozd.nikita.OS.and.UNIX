@@ -95,7 +95,6 @@ def handler(chan, method, props, body):
 
     except Exception as err:
         set_status(job_id, "failed", error=err)
-        # без requeue — уйдёт в DLQ (если настроена) или потеряется
         chan.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
 
 def main():
