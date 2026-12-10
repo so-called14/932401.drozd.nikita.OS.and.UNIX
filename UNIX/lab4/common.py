@@ -13,10 +13,8 @@ RESULT_DIR = f"{DATA_DIR}/results"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 os.makedirs(RESULT_DIR, exist_ok=True)
 
-
 def get_redis() -> redis.Redis:
     return redis.Redis(host=REDIS_HOST, port=6379, decode_responses=True)
-
 
 def get_channel() -> pika.adapters.blocking_connection.BlockingChannel:
     conn = pika.BlockingConnection(pika.ConnectionParameters(RABBIT_HOST))
