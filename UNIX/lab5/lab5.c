@@ -45,7 +45,7 @@ static const struct block_device_operations bd_ops = {
     .owner = THIS_MODULE,
 };
 
-static int __init zero_init(void)
+static int __init lab_init(void)
 {
     major = register_blkdev(0, bd_name);
     if (major < 0)
@@ -92,7 +92,7 @@ err_major:
     return code;
 }
 
-static void __exit zero_exit(void)
+static void __exit lab_exit(void)
 {
     del_gendisk(gd);
     put_disk(gd);
@@ -100,6 +100,6 @@ static void __exit zero_exit(void)
     unregister_blkdev(major, bd_name);
 }
 
-module_init(zero_init);
-module_exit(zero_exit);
+module_init(lab_init);
+module_exit(lab_exit);
 MODULE_LICENSE("GPL");
