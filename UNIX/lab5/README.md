@@ -8,5 +8,5 @@ sudo dd if=/dev/lab of=/dev/null bs=4k count=100
 sudo dd if=/dev/lab bs=4096 count=1 2>/dev/null | od -An -tx1 | head -3  
 Вернет только нули  
 sudo dd if=/dev/zero of=/dev/lab bs=4k count=1  
-Операция не позволена - запись запрещена  
+Операция не позволена - запись запрещена, только чтение  
 sudo rmmod lab5
